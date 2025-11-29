@@ -33,50 +33,95 @@ if (isset($_POST['btn'])) {
         display:flex;
         justify-content:center;
         align-items:center;
-        background:linear-gradient(135deg, #ffe0f0, #ffc4e3);
-        font-family:Arial, sans-serif;
+        background:linear-gradient(135deg,#ffd6ea,#ffb8d9,#ffcce9,#ff9ec4);
+        background-size:400% 400%;
+        animation:bgShift 12s ease infinite;
+        font-family:'Poppins',sans-serif;
     }
+
+    @keyframes bgShift{
+        0%{background-position:0% 50%;}
+        50%{background-position:100% 50%;}
+        100%{background-position:0% 50%;}
+    }
+
     .wrap{
-        width:340px;
-        background:white;
-        padding:20px;
-        border-radius:20px;
-        box-shadow:0 10px 25px rgba(255,100,160,0.25);
-        border:2px solid #ffb3d7;
+        width:360px;
+        background:rgba(255,255,255,0.35);
+        padding:25px;
+        border-radius:28px;
+        backdrop-filter:blur(15px) saturate(160%);
+        -webkit-backdrop-filter:blur(15px) saturate(160%);
+        border:1px solid rgba(255,255,255,0.5);
+        box-shadow:0 15px 40px rgba(255,80,150,0.25);
+        animation:floatUp 4s ease-in-out infinite alternate;
     }
+
+
     .screen{
-        width:100%;
-        height:60px;
-        background:#ffe6f2;
+        width:90%;
+        height:70px;
         border:none;
-        border-radius:12px;
-        margin-bottom:15px;
-        font-size:28px;
+        border-radius:18px;
+        margin-bottom:18px;
+        font-size:32px;
+        font-weight:600;
         text-align:right;
-        padding:10px;
-        box-sizing:border-box;
-        color:#b3005c;
+        padding:15px;
+        color:#b30057;
+        box-shadow:inset 0 0 5px rgba(255,80,150,0.25);
     }
+
     .grid{
         display:grid;
-        grid-template-columns:repeat(4, 1fr);
-        gap:10px;
+        grid-template-columns:repeat(4,1fr);
+        gap:12px;
     }
+
     button{
-        padding:18px;
-        font-size:18px;
+        padding:20px;
+        font-size:20px;
         border:none;
-        border-radius:12px;
-        cursor:pointer;
-        background:#ff99c8;
+        border-radius:15px;
+        background:linear-gradient(135deg, #ffb6dd, #ff8cc8, #ff6ab8);
+        background-size:200% 200%;
+        animation:btnGradient 4s ease infinite;
         color:white;
-        font-weight:bold;
-        transition:0.15s;
+        font-weight:600;
+        cursor:pointer;
+        box-shadow:0 6px 14px rgba(255,80,150,0.25);
+        transition:0.25s;
     }
-    button:active{transform:scale(0.95)}
-    .op{background:#ff5fa2}
-    .eq{background:#ff2d87}
-    .clear{background:#ff7fbf}
+
+    button:hover{
+        transform:translateY(-4px);
+        box-shadow:0 12px 22px rgba(255,80,150,0.35);
+    }
+
+    button:active{
+        transform:scale(0.94);
+    }
+
+    .op{
+        background:linear-gradient(135deg, #ff7ac7, #ff4fb0, #ff2b94);
+        background-size:200% 200%;
+        animation:btnGradient 4s ease infinite;
+    }    
+    .eq{
+        background:linear-gradient(135deg, #ff4fb0, #ff1a87, #ff0070);
+        background-size:200% 200%;
+        animation:btnGradient 4s ease infinite;
+    }    
+    .clear{
+        background:linear-gradient(135deg, #ff94d2, #ff6ab8, #ff4fa8);
+        background-size:200% 200%;
+        animation:btnGradient 4s ease infinite;
+    }  
+@keyframes btnGradient{
+        0%{background-position:0% 50%;}
+        50%{background-position:100% 50%;}
+        100%{background-position:0% 50%;}
+    }
 </style>
 </head>
 <body>
